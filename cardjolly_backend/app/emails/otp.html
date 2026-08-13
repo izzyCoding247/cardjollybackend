@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block subject %}{{ otp_code }} — your {{ site_name }} verification code{% endblock %}
+{% block content %}
+<div class="card-body">
+
+  <h1 class="email-title">Verify your {{ site_name }} sign-up</h1>
+  <p class="email-subtitle">
+    We have received a sign-up attempt with the following code.
+    Please enter it in the browser window where you started signing up for {{ site_name }}.
+  </p>
+
+  <!-- Single OTP box -->
+  <div style="
+    background: #f3f4f6;
+    border-radius: 16px;
+    padding: 36px 24px;
+    text-align: center;
+    margin: 32px 0;
+  ">
+    <p style="
+      font-size: 52px;
+      font-weight: 800;
+      color: #111827;
+      letter-spacing: 10px;
+      font-family: monospace;
+      line-height: 1;
+    ">{{ otp_code }}</p>
+  </div>
+
+  <p class="email-subtitle">
+    If you did not attempt to sign up but received this email, please disregard it.
+    The code will remain active for <strong>10 minutes</strong>.
+  </p>
+
+  <div class="warning-box" style="margin-top: 24px;">
+    <p>⚠️&nbsp; <strong>Never share this code with anyone.</strong> {{ site_name }} staff will never ask for your verification code.</p>
+  </div>
+
+</div>
+{% endblock %}

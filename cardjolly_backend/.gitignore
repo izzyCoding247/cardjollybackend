@@ -1,0 +1,37 @@
+# Virtual environment — never commit this
+venv/
+
+# Environment variables — never commit this, it has your secret keys
+.env
+
+# Python cache files — auto-generated, not needed
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Database files
+*.db
+*.sqlite3
+
+# Uploaded files (going to Cloudinary in prod)
+app/static/uploads/*
+!app/static/uploads/.gitkeep
+
+# Migration versions (keep the folder, not the generated files debate — we keep them)
+# migrations/versions/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Test cache
+.pytest_cache/
+.coverage
+htmlcov/

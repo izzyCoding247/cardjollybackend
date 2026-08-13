@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block subject %}₦{{ bonus_amount }} phone bonus credited!{% endblock %}
+{% block content %}
+<div class="card-body">
+
+  <h1 class="email-title">Bonus Credited!</h1>
+  <p class="email-subtitle">Your phone verification bonus is now in your wallet</p>
+
+  <div style="height: 20px;"></div>
+
+  <p class="greeting">Nice one, {{ first_name }}!</p>
+  <p class="body-text">
+    You completed your first qualifying trade with a verified phone number, so we've
+    added your phone verification bonus straight to your wallet. It's available for
+    withdrawal right now.
+  </p>
+
+  <div class="amount-hero" style="background: #faf5ff; border-color: #e9d5ff;">
+    <div class="amount" style="color: #7c3aed;">₦{{ bonus_amount }}</div>
+    <div class="amount-label" style="color: #7c3aed;">Phone Bonus Credited</div>
+  </div>
+
+  <div class="detail-table">
+    <div class="detail-row">
+      <span class="detail-label">Bonus Type</span>
+      <span class="detail-value purple">Phone Verification Bonus</span>
+    </div>
+    <div class="detail-row">
+      <span class="detail-label">Status</span>
+      <span class="detail-value green">Credited ✓</span>
+    </div>
+  </div>
+
+  <p class="body-text">
+    Keep trading to unlock higher tiers — better rates, bigger cashback, and more exclusive rewards.
+  </p>
+
+  <a href="{{ frontend_url }}/wallet" class="cta-btn" style="background: #7c3aed;">View My Wallet</a>
+  <a href="{{ frontend_url }}/sell" class="cta-btn-secondary" style="color: #7c3aed !important; border-color: #7c3aed;">Trade Again</a>
+
+</div>
+{% endblock %}

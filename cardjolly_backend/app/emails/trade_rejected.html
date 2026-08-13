@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block subject %}We couldn't process your trade — here's why ({{ order_id }}){% endblock %}
+{% block content %}
+<div class="card-body">
+
+  <h1 class="email-title">Trade Not Approved</h1>
+  <p class="email-subtitle">Don't worry — most issues are easy to fix and you can resubmit</p>
+
+  <div style="height: 20px;"></div>
+
+  <p class="greeting">Hi {{ first_name }},</p>
+  <p class="body-text">
+    We reviewed your trade and were unable to approve it this time. Please read
+    the reason below — once resolved, you can submit a new trade right away.
+  </p>
+
+  <div class="detail-table">
+    <div class="detail-row">
+      <span class="detail-label">Order ID</span>
+      <span class="detail-value purple">{{ order_id }}</span>
+    </div>
+    <div class="detail-row">
+      <span class="detail-label">Trade Type</span>
+      <span class="detail-value">{{ trade_type }}</span>
+    </div>
+    <div class="detail-row">
+      <span class="detail-label">Asset</span>
+      <span class="detail-value">{{ asset_name }}</span>
+    </div>
+    <div class="detail-row">
+      <span class="detail-label">Status</span>
+      <span class="detail-value red">Not Approved</span>
+    </div>
+  </div>
+
+  <div class="rejection-box">
+    <div class="rejection-label">Reason for Rejection</div>
+    <div class="rejection-reason">{{ rejection_reason }}</div>
+  </div>
+
+  <p class="body-text">
+    If you believe this rejection was made in error, our support team is ready to
+    help — just quote your Order ID.
+  </p>
+
+  <a href="{{ frontend_url }}/sell" class="cta-btn">Submit a New Trade</a>
+  <a href="{{ frontend_url }}/contact" class="cta-btn-secondary">Contact Support</a>
+
+</div>
+{% endblock %}

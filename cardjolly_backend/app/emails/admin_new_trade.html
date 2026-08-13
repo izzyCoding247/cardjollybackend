@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block subject %}[Admin] New Trade — {{ order_id }} · ₦{{ payout_amount }}{% endblock %}
+{% block content %}
+<div class="card-body">
+
+  <h1 class="email-title">New Trade Submitted</h1>
+  <p class="email-subtitle">Review required — a user is waiting for approval</p>
+
+  <div style="height: 20px;"></div>
+
+  <p class="greeting">Hello Admin,</p>
+  <p class="body-text">
+    A new trade has been submitted on {{ site_name }} and is awaiting your review.
+    Please process it promptly so the user receives their payout on time.
+  </p>
+
+  <div class="highlight-box">
+    <div class="amount">₦{{ payout_amount }}</div>
+    <div class="label">Expected Payout</div>
+  </div>
+
+  <div class="detail-table">
+    <div class="detail-row">
+      <span class="detail-label">Order ID</span>
+      <span class="detail-value purple">{{ order_id }}</span>
+    </div>
+    <div class="detail-row">
+      <span class="detail-label">User</span>
+      <span class="detail-value">{{ user_name }}</span>
+    </div>
+    <div class="detail-row">
+      <span class="detail-label">Email</span>
+      <span class="detail-value">{{ user_email }}</span>
+    </div>
+    <div class="detail-row">
+      <span class="detail-label">Trade Type</span>
+      <span class="detail-value">{{ trade_type }}</span>
+    </div>
+    <div class="detail-row">
+      <span class="detail-label">Asset</span>
+      <span class="detail-value">{{ asset_name }}</span>
+    </div>
+    <div class="detail-row">
+      <span class="detail-label">Submitted At</span>
+      <span class="detail-value">{{ submitted_at }}</span>
+    </div>
+  </div>
+
+  <a href="{{ frontend_url }}/admin/trades" class="cta-btn">Review Trade in Admin Panel →</a>
+
+</div>
+{% endblock %}

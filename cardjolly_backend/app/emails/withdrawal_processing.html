@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block subject %}Withdrawal Request Received — ₦{{ amount }} queued{% endblock %}
+{% block content %}
+<div class="card-body">
+
+  <h1 class="email-title">Withdrawal Queued</h1>
+  <p class="email-subtitle">Your funds are locked and payment is being prepared</p>
+
+  <div style="height: 20px;"></div>
+
+  <p class="greeting">Hi {{ first_name }},</p>
+  <p class="body-text">
+    We've received your withdrawal request. Your funds have been locked and our team
+    will process the payment shortly. You'll get a confirmation email the moment it's sent.
+  </p>
+
+  <div class="amount-hero" style="background: #fffbeb; border-color: #fde68a;">
+    <div class="amount" style="color: #d97706;">₦{{ amount }}</div>
+    <div class="amount-label" style="color: #d97706;">Queued for Payment</div>
+  </div>
+
+  <div class="detail-table">
+    <div class="detail-row">
+      <span class="detail-label">Withdrawal Type</span>
+      <span class="detail-value">{{ withdrawal_type }}</span>
+    </div>
+    {% if account_details %}
+    <div class="detail-row">
+      <span class="detail-label">Destination</span>
+      <span class="detail-value">{{ account_details }}</span>
+    </div>
+    {% endif %}
+    <div class="detail-row">
+      <span class="detail-label">Status</span>
+      <span class="detail-value amber">Processing</span>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <p>Withdrawals are typically processed within 24 hours on business days. No need to resubmit — your request is already queued.</p>
+  </div>
+
+  <a href="{{ frontend_url }}/wallet" class="cta-btn">View Wallet</a>
+
+</div>
+{% endblock %}
